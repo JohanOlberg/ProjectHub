@@ -1,0 +1,31 @@
+export type ProjectProps = {
+  id: string;
+  title: string;
+  description: string;
+  createdAt: Date;
+  readme: string;
+  authorId?: number;
+  phaseIds?: number[];
+  goals?: Goal[];
+  status: StatusProject;
+};
+
+export type CreateProjectInput = {
+  title: string;
+  description: string;
+  readme: string;
+  authorId?: number;
+};
+
+export type Goal = {
+  id: string;
+  title: string;
+  description: string;
+  createdAt: Date;
+  finnishedAt: Date;
+  goalAt: Date;
+  status: GoalStatus;
+};
+
+export type StatusProject = 'ACTIVE' | 'FINESHED' | 'CANCELED' | 'DRAFT';
+export type GoalStatus = 'ACTIVE' | 'FINESHED' | 'CANCELED';
