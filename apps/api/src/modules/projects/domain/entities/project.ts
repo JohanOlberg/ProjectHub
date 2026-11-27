@@ -2,7 +2,9 @@ import {
   ProjectProps,
   CreateProjectInput,
   StatusProject,
-  Goal,
+  type Goal,
+  GoalStatus,
+  CreateGoalInput,
 } from './project.type.js';
 import { randomUUID } from 'node:crypto';
 
@@ -28,8 +30,45 @@ export class Project {
   }
 
   getProps(): Readonly<ProjectProps> {
-    return structuredClone(this.props) ;
+    return structuredClone(this.props);
   }
+
+  addGoal(input: CreateGoalInput): Goal {
+    if (this.props.status === 'CANCELED') {
+      throw new Error('Project should not be canceled');
+    }
+
+    if (
+      input.description.trim().length < 30 ||
+      input.description.trim().length > 300
+    ) {
+      throw new Error('Goal description must be between 30 and 300 characters');
+    }
+
+    if (input.title.trim().length < 10 || input.title.trim().length > 100) {
+      throw new Error('Goal title must be between 10 and 100 characters');
+    }
+
+    const goal: Goal = {
+      ...input,
+      createdAt: new Date(),
+      id: randomUUID(),
+      status: 'ACTIVE',
+      projectId: this.props.id,
+    };
+    const newProps = {
+      ...this.props,
+      goals: [...this.props.goals, goal],
+    };
+    this.props = newProps;
+    return goal;
+  }
+
+  addPhase() {}
+
+  updateProject() {}
+
+  changestatus() {}
 
   /** GETTERS */
 
@@ -57,7 +96,7 @@ export class Project {
     return this.props.authorId;
   }
 
-  get phaseIds(): readonly number[]{
+  get phaseIds(): readonly number[] {
     return [...this.props.phaseIds];
   }
 

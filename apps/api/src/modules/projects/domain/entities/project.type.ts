@@ -22,9 +22,17 @@ export type Goal = {
   title: string;
   description: string;
   createdAt: Date;
-  finnishedAt: Date;
-  goalAt: Date;
+  finishedAt: Date | null;
+  goalAt: Date | null;
   status: GoalStatus;
+  projectId: string;
+};
+
+export type CreateGoalInput = {
+  title: string;
+  description: string;
+  finishedAt: Date | null;
+  goalAt: Date | null;
 };
 
 export type StatusProject = 'ACTIVE' | 'FINESHED' | 'CANCELED' | 'DRAFT';
