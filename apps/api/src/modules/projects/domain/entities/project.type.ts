@@ -5,8 +5,8 @@ export type ProjectProps = {
   createdAt: Date;
   readme: string;
   authorId?: number;
-  phaseIds?: number[];
-  goals?: Goal[];
+  phaseIds: number[];
+  goals: Goal[];
   status: StatusProject;
 };
 

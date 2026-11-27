@@ -3,13 +3,13 @@ import {
   CreateProjectInput,
   StatusProject,
   Goal,
-} from './project.type';
+} from './project.type.js';
 import { randomUUID } from 'node:crypto';
 
 export class Project {
   private props: Readonly<ProjectProps>;
   private constructor(project: ProjectProps) {
-    this.props = { ...project };
+    this.props = structuredClone(project);
   }
 
   static create(input: CreateProjectInput): Project {
@@ -27,8 +27,8 @@ export class Project {
     return new Project(props);
   }
 
-  getProps(): ProjectProps {
-    return { ...this.props };
+  getProps(): Readonly<ProjectProps> {
+    return structuredClone(this.props) ;
   }
 
   /** GETTERS */
@@ -46,7 +46,7 @@ export class Project {
   }
 
   get createdAt(): Date {
-    return this.props.createdAt;
+    return new Date(this.props.createdAt.getTime());
   }
 
   get readme(): string {
@@ -57,12 +57,12 @@ export class Project {
     return this.props.authorId;
   }
 
-  get phaseIds(): number[] | undefined {
-    return this.props.phaseIds;
+  get phaseIds(): readonly number[]{
+    return [...this.props.phaseIds];
   }
 
-  get goals(): Goal[] | undefined {
-    return this.props.goals;
+  get goals(): readonly Goal[] {
+    return structuredClone(this.props.goals);
   }
 
   get status(): StatusProject {
