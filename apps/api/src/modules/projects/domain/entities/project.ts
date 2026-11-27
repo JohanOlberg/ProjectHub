@@ -55,6 +55,7 @@ export class Project {
       id: randomUUID(),
       status: 'ACTIVE',
       projectId: this.props.id,
+      finishedAt: null,
     };
     const newProps = {
       ...this.props,
@@ -62,6 +63,25 @@ export class Project {
     };
     this.props = newProps;
     return goal;
+  }
+
+  publish() {
+    if (this.props.status !== 'DRAFT') {
+      throw new Error('Only draft projects can be published');
+    }
+    if (this.props.phaseIds.length === 0) {
+      throw new Error('A project needs at least one phase to be published');
+    }
+    if (!this.props.goals.some((g) => g.status === 'ACTIVE')) {
+      throw new Error(
+        'A project needs at least one active goal to be published',
+      );
+    }
+    const newProps: ProjectProps = {
+      ...this.props,
+      status: 'PUBLISHED',
+    };
+    this.props = newProps;
   }
 
   addPhase() {}

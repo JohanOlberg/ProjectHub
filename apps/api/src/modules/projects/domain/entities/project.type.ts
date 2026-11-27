@@ -31,9 +31,8 @@ export type Goal = {
 export type CreateGoalInput = {
   title: string;
   description: string;
-  finishedAt: Date | null;
   goalAt: Date | null;
 };
 
-export type StatusProject = 'ACTIVE' | 'FINESHED' | 'CANCELED' | 'DRAFT';
+export type StatusProject = 'PUBLISHED' | 'FINESHED' | 'CANCELED' | 'DRAFT';
 export type GoalStatus = 'ACTIVE' | 'FINESHED' | 'CANCELED';
